@@ -1,0 +1,53 @@
+{
+  "info": {
+    "name": "Collaborative To-Do List API",
+    "description": "CRUD requests for the Collaborative To-Do List API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "taskId", "value": "REPLACE_WITH_TASK_ID" }
+  ],
+  "item": [
+    {
+      "name": "CREATE TASK",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Complete REST API assignment\",\n  \"description\": \"Finish backend implementation\",\n  \"isCompleted\": false,\n  \"dueDate\": \"2026-08-25T10:00:00.000Z\"\n}" },
+        "url": "{{baseUrl}}/api/tasks"
+      },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Created', function () { pm.response.to.have.status(201); });", "var body = pm.response.json();", "if (body.data && body.data.id) { pm.collectionVariables.set('taskId', body.data.id); }"] } }]
+    },
+    {
+      "name": "GET ALL TASKS",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('OK', function () { pm.response.to.have.status(200); });"] } }]
+    },
+    {
+      "name": "GET COMPLETED TASKS",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks?completed=true" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('OK', function () { pm.response.to.have.status(200); });"] } }]
+    },
+    {
+      "name": "GET SINGLE TASK",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks/{{taskId}}" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('OK', function () { pm.response.to.have.status(200); });"] } }]
+    },
+    {
+      "name": "UPDATE TASK",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Updated task title\",\n  \"isCompleted\": true\n}" },
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('OK', function () { pm.response.to.have.status(200); });"] } }]
+    },
+    {
+      "name": "DELETE TASK",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/tasks/{{taskId}}" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('No content', function () { pm.response.to.have.status(204); });"] } }]
+    }
+  ]
+}

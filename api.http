@@ -1,0 +1,37 @@
+@baseUrl = http://localhost:5000
+@taskId = REPLACE_WITH_A_TASK_ID
+
+### Health check
+GET {{baseUrl}}/api/health
+
+### Create Task
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Complete REST API assignment",
+  "description": "Finish backend implementation",
+  "isCompleted": false,
+  "dueDate": "2026-08-25T10:00:00.000Z"
+}
+
+### Get All Tasks
+GET {{baseUrl}}/api/tasks
+
+### Get Completed Tasks
+GET {{baseUrl}}/api/tasks?completed=true
+
+### Get One Task
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### Update Task
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Updated task title",
+  "isCompleted": true
+}
+
+### Delete Task
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
